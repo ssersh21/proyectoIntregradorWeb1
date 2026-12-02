@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel - Gestor de Inventario</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <h1>Gestor de Inventario</h1>
+        <div>
+            <span id="usuario-nombre" style="margin-right: 1rem;"></span>
+            <button id="btn-logout">Cerrar Sesión</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Resumen / Panel Principal -->
+        <div class="cards">
+            <div class="card">
+                <h3>Productos Registrados</h3>
+                <p id="stat-productos">0</p>
+            </div>
+            <div class="card alerta">
+                <h3>Existencias Bajas (≤ 5)</h3>
+                <p id="stat-bajos">0</p>
+            </div>
+            <div class="card">
+                <h3>Categorías Activas</h3>
+                <p id="stat-categorias">0</p>
+            </div>
+        </div>
+
+        <!-- Sección de Productos -->
+        <div class="panel">
+            <h2 id="titulo-form-producto">Registrar Producto</h2>
+            <form id="form-producto">
+                <input type="hidden" id="prod-id">
+                <div class="form-grid">
+                    <input type="text" id="prod-nombre" placeholder="Nombre del producto" required>
+                    <input type="text" id="prod-descripcion" placeholder="Descripción">
+                    <select id="prod-categoria" required>
+                        <option value="">Selecciona categoría...</option>
+                    </select>
+                    <input type="number" id="prod-compra" step="0.01" min="0" placeholder="Precio Compra ($)" required>
+                    <input type="number" id="prod-venta" step="0.01" min="0.01" placeholder="Precio Venta ($)" required>
+                    <input type="number" id="prod-cantidad" min="0" placeholder="Cantidad disponible" required>
+                </div>
+                <button type="submit" class="btn-primary" id="btn-guardar-prod">Guardar Producto</button>
+                <button type="button" id="btn-cancelar-edicion" class="oculto">Cancelar Edición</button>
+            </form>
+
+            <!-- Filtros y Búsqueda -->
+            <div class="form-grid" style="margin-top: 2rem; background: #f8fafc; padding: 1rem; border-radius: 6px;">
+                <input type="text" id="filtro-busqueda" placeholder="Buscar por nombre...">
+                <select id="filtro-categoria">
+                    <option value="">Todas las categorías</option>
+                </select>
+                <select id="filtro-stock">
+                    <option value="false">Todos los niveles de stock</option>
+                    <option value="true">Solo existencias bajas (≤ 5)</option>
+                </select>
+                <button type="button" id="btn-filtrar" class="btn-primary">Filtrar</button>
+            </div>
+
+            <!-- Tabla de Productos -->
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Categoría</th>
+                        <th>P. Compra</th>
+                        <th>P. Venta</th>
+                        <th>Stock</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-productos"></tbody>
+            </table>
+        </div>
+
+        <!-- Sección de Categorías -->
+        <div class="panel">
+            <h2>Administración de Categorías</h2>
+            <form id="form-categoria" class="form-grid">
+                <input type="text" id="cat-nombre" placeholder="Nueva categoría" required>
+                <input type="text" id="cat-descripcion" placeholder="Descripción (opcional)">
+                <button type="submit" class="btn-primary">Agregar Categoría</button>
+            </form>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Descripción</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-categorias"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
